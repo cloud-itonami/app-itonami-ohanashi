@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-ohanashi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ohanashivoiceconsultation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-ohanashi")
+  (:iri-base "https://itonami.cloud/ns/ohanashi-voice-consultation#")
+
+  (class :ohanashi-voice-consultation/ConsultationSession
+    (:extends [:kotoba/Resource])
+    (:implements [:ohanashi-voice-consultation/DomainGovernedArtifact])
+    (:primary-key :ohanashi-voice-consultation/sessionId)
+    (:required [:ohanashi-voice-consultation/sessionId :ohanashi-voice-consultation/callerPhoneNumber :ohanashi-voice-consultation/startedAt :ohanashi-voice-consultation/endedAt :ohanashi-voice-consultation/callDurationSeconds :ohanashi-voice-consultation/isEscalatedToHuman :ohanashi-voice-consultation/adapterId])
+    (:invariant "endedAt must be null while isEscalatedToHuman is false; once endedAt is set, no further orchestration tasks may be dispatched.")
+    (:meaning "Enforces that a ConsultationSession transitions through exactly: initiated → in-progress → completed or escalated, with no backward transiti"))
+
+  (class :ohanashi-voice-consultation/VoiceOrchestrationTask
+    (:extends [:kotoba/Resource])
+    (:implements [:ohanashi-voice-consultation/DomainGovernedArtifact])
+    (:primary-key :ohanashi-voice-consultation/taskId)
+    (:required [:ohanashi-voice-consultation/taskId :ohanashi-voice-consultation/taskType :ohanashi-voice-consultation/status :ohanashi-voice-consultation/latencyMs :ohanashi-voice-consultation/retryCount :ohanashi-voice-consultation/sessionId :ohanashi-voice-consultation/adapterId])
+    (:invariant "SummaryRecord.generatedAt >= ConsultationSession.endedAt; summary cannot exist for a session still in progress.")
+    (:meaning "Ensures that a SummaryRecord is only created after its parent ConsultationSession has ended."))
+
+  (class :ohanashi-voice-consultation/FamilyNotification
+    (:extends [:kotoba/Resource])
+    (:implements [:ohanashi-voice-consultation/DomainGovernedArtifact])
+    (:primary-key :ohanashi-voice-consultation/notificationId)
+    (:required [:ohanashi-voice-consultation/notificationId :ohanashi-voice-consultation/recipientPhoneNumber :ohanashi-voice-consultation/sentAt :ohanashi-voice-consultation/isDelivered :ohanashi-voice-consultation/urgencyLevel :ohanashi-voice-consultation/summaryId])
+    (:invariant "If FamilyNotification.urgencyLevel equals 'emergency' then SummaryRecord.detectedConcerns must be a non-empty string.")
+    (:meaning "Guarantees that emergency-level notifications are only sent when detected concerns are non-empty."))
+
+  (class :ohanashi-voice-consultation/PhoneGatewayAdapter
+    (:extends [:kotoba/Resource])
+    (:implements [:ohanashi-voice-consultation/DomainGovernedArtifact])
+    (:primary-key :ohanashi-voice-consultation/adapterId)
+    (:required [:ohanashi-voice-consultation/adapterId :ohanashi-voice-consultation/connectContactFlowId :ohanashi-voice-consultation/region :ohanashi-voice-consultation/isActive :ohanashi-voice-consultation/lastHealthCheckAt])
+    (:invariant "PhoneGatewayAdapter.isActive must be true before any new ConsultationSession is linked via adapterRoutesSession.")
+    (:meaning "Prevents routing sessions through an inactive adapter."))
+
+  (class :ohanashi-voice-consultation/SummaryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:ohanashi-voice-consultation/DomainGovernedArtifact])
+    (:primary-key :ohanashi-voice-consultation/summaryId)
+    (:required [:ohanashi-voice-consultation/summaryId :ohanashi-voice-consultation/generatedAt :ohanashi-voice-consultation/summaryText :ohanashi-voice-consultation/detectedConcerns :ohanashi-voice-consultation/confidenceScore :ohanashi-voice-consultation/sessionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An AI-generated summary of a consultation session produced by the summary-worker component."))
+
+  (relation :ohanashi-voice-consultation/sessionHasOrchestrationTask
+    (:from :ohanashi-voice-consultation/ConsultationSession)
+    (:to :ohanashi-voice-consultation/VoiceOrchestrationTask)
+    (:foreign-key :ohanashi-voice-consultation/sessionId))
+
+  (relation :ohanashi-voice-consultation/sessionProducesSummary
+    (:from :ohanashi-voice-consultation/ConsultationSession)
+    (:to :ohanashi-voice-consultation/SummaryRecord)
+    (:foreign-key :ohanashi-voice-consultation/sessionId))
+
+  (relation :ohanashi-voice-consultation/summaryTriggersNotification
+    (:from :ohanashi-voice-consultation/SummaryRecord)
+    (:to :ohanashi-voice-consultation/FamilyNotification)
+    (:foreign-key :ohanashi-voice-consultation/summaryId))
+
+  (relation :ohanashi-voice-consultation/adapterRoutesSession
+    (:from :ohanashi-voice-consultation/PhoneGatewayAdapter)
+    (:to :ohanashi-voice-consultation/ConsultationSession)
+    (:foreign-key :ohanashi-voice-consultation/adapterId))
+
+  (relation :ohanashi-voice-consultation/adapterProcessesTask
+    (:from :ohanashi-voice-consultation/PhoneGatewayAdapter)
+    (:to :ohanashi-voice-consultation/VoiceOrchestrationTask)
+    (:foreign-key :ohanashi-voice-consultation/adapterId))
+
+  (action :ohanashi-voice-consultation/create-consultation-session
+    (:target :ohanashi-voice-consultation/ConsultationSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new consultation session when an elderly caller dials the service number."))
+
+  (action :ohanashi-voice-consultation/dispatch-orchestration-task
+    (:target :ohanashi-voice-consultation/VoiceOrchestrationTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Queues a voice processing task (speech-to-text, intent detection, or response generation) for execution."))
+
+  (action :ohanashi-voice-consultation/generate-session-summary
+    (:target :ohanashi-voice-consultation/SummaryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces an AI-generated summary of a completed consultation session."))
+
+  (action :ohanashi-voice-consultation/send-family-notification
+    (:target :ohanashi-voice-consultation/FamilyNotification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches a notification to a family member regarding a consultation outcome."))
+
+  (action :ohanashi-voice-consultation/activate-phone-gateway-adapter
+    (:target :ohanashi-voice-consultation/PhoneGatewayAdapter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables or re-enables a phone gateway adapter instance to begin routing calls."))
+
+)
