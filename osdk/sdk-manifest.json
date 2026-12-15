@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ohanashi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOhanashi",
+  "ontologySha256": "02f33f349bb7db272d33808b15c61916f3bdaad4dbe43a15ba8c4e706be53c74",
+  "ontologyMetadataSha256": "753a55688afeb8a58af0a93db7c984ddf4712231a92c512bad8dfae78984d59f",
+  "sdkTreeSha256": "a8d4025413b6c419cef1b7f532d4d7e1ef5bdb5be99721403b941a03841c9ff7",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5b04907bdc000c37e25c6e8dc43298d46e2f02eff16e985bc5712f5cc8b1fe61"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "54c3febe4db579155198dabae8ca0844654c3c60b9e29708367049531a3af785"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9d70526999c9c73ef6609113a44be7e71bd6927674d93ad2667124a12d891130"
+    },
+    {
+      "path": "sdk/ontology/actions/activatePhoneGatewayAdapter.ts",
+      "sha256": "4f5004bcb7811320af55a3ea2afeb1f799e403323f99b645036d537cbaa63e6c"
+    },
+    {
+      "path": "sdk/ontology/actions/createConsultationSession.ts",
+      "sha256": "623ca7506cdf381f086b16dcc2f1cfd6093b2e409390c82d0356336cc2bac822"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchOrchestrationTask.ts",
+      "sha256": "a14c73b25b4f1b9512b527d9a4af4657737f18b363c2771911406542d34dc74f"
+    },
+    {
+      "path": "sdk/ontology/actions/generateSessionSummary.ts",
+      "sha256": "0f7e23f1ba753f4ed358051c77246d5c93beb25245d941139d28593ee86524a8"
+    },
+    {
+      "path": "sdk/ontology/actions/sendFamilyNotification.ts",
+      "sha256": "fe1897d00fc8a04fbbddc6b777440972172ca7bf780ea9097eda1ffa6ac5470b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "dc25e43ac48f6bec1b3a81518b537725fa5d88c073f0197a368e4811c1413024"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9f23086b53131479a658522326fad4f927196579f0b21126b41bf43220f28e2c"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsultationSession.ts",
+      "sha256": "366527b2c7451eac94310f3f40f728ac9469c74294e00556e1229b81c8b70c9e"
+    },
+    {
+      "path": "sdk/ontology/objects/FamilyNotification.ts",
+      "sha256": "dc7721c48e44c962c5e463f56a84e55fc5de5b184bea16931c4ba642d117a567"
+    },
+    {
+      "path": "sdk/ontology/objects/PhoneGatewayAdapter.ts",
+      "sha256": "beb8a3fefcbbcb8fb8c7a557a2a0b670bd64b284ddaa8efffb1c5bac512f1fa9"
+    },
+    {
+      "path": "sdk/ontology/objects/SummaryRecord.ts",
+      "sha256": "3ef0d9235794074892c3bbcd5506445650250ec742045df474809a8c04ff4d7c"
+    },
+    {
+      "path": "sdk/ontology/objects/VoiceOrchestrationTask.ts",
+      "sha256": "54f0666fd367cc002430340852269fb6f99ef22f5305612d2ba124583da23133"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
