@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-phone-gateway-adapter": {
       "apiName": "activate-phone-gateway-adapter",
-      "description": "Enables or re-enables a phone gateway adapter instance to begin routing calls.",
+      "description": "Activates a phone gateway adapter for a specific Amazon Connect instance and region, verifying Lambda deployment status.",
       "displayName": "Activate Phone Gateway Adapter",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
-        "adapterId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdapterId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "connectContactFlowId": {
+        "connectInstanceId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConnectContactFlowId",
+          "displayName": "ConnectInstanceId",
           "required": true,
           "typeClasses": []
         },
@@ -44,6 +44,818 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lambdaFunctionArn": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LambdaFunctionArn",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastDeployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastDeployedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "lexBotId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LexBotId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "regionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegionCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.activate-phone-gateway-adapter",
+      "status": "ACTIVE"
+    },
+    "create-consultation-session": {
+      "apiName": "create-consultation-session",
+      "description": "Creates a new consultation session record when an elderly person initiates a phone call through the Amazon Connect gateway.",
+      "displayName": "Create Consultation Session",
+      "operations": [
+        {
+          "objectTypeApiName": "ConsultationSession",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "callerPhoneNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CallerPhoneNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "endedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EndedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "lexConfidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LexConfidenceScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "lexIntentDetected": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LexIntentDetected",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-consultation-session",
+      "status": "ACTIVE"
+    },
+    "dispatch-orchestration-task": {
+      "apiName": "dispatch-orchestration-task",
+      "description": "Dispatches a voice orchestration task to the WASMcloud actor pipeline for AI-driven processing of a consultation session.",
+      "displayName": "Dispatch Orchestration Task",
+      "operations": [
+        {
+          "objectTypeApiName": "VoiceOrchestrationTask",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actorNamespace": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorNamespace",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dispatchedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DispatchedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isTerminal": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsTerminal",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "retryCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RetryCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "taskType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TaskType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.dispatch-orchestration-task",
+      "status": "ACTIVE"
+    },
+    "generate-session-summary": {
+      "apiName": "generate-session-summary",
+      "description": "Generates an AI summary of a completed consultation session, including sentiment analysis and follow-up determination.",
+      "displayName": "Generate Session Summary",
+      "operations": [
+        {
+          "objectTypeApiName": "SummaryRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "followUpDeadline": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FollowUpDeadline",
+          "required": false,
+          "typeClasses": []
+        },
+        "generatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiresFollowUp": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RequiresFollowUp",
+          "required": false,
+          "typeClasses": []
+        },
+        "sentimentScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SentimentScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "summaryText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SummaryText",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.generate-session-summary",
+      "status": "ACTIVE"
+    },
+    "register-orchestration-pipeline": {
+      "apiName": "register-orchestration-pipeline",
+      "description": "Registers a new WASMcloud orchestration pipeline definition with actor chain configuration and concurrency limits.",
+      "displayName": "Register Orchestration Pipeline",
+      "operations": [
+        {
+          "objectTypeApiName": "OrchestrationPipeline",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actorChain": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorChain",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -118,198 +930,40 @@
           "required": true,
           "typeClasses": []
         },
-        "lastHealthCheckAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastHealthCheckAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "region": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Region",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.activate-phone-gateway-adapter",
-      "status": "ACTIVE"
-    },
-    "create-consultation-session": {
-      "apiName": "create-consultation-session",
-      "description": "Opens a new consultation session when an elderly caller dials the service number.",
-      "displayName": "Create Consultation Session",
-      "operations": [
-        {
-          "objectTypeApiName": "ConsultationSession",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "adapterId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AdapterId",
-          "required": false,
-          "typeClasses": []
-        },
-        "callDurationSeconds": {
+        "maxConcurrentSessions": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "CallDurationSeconds",
+          "displayName": "MaxConcurrentSessions",
           "required": false,
           "typeClasses": []
         },
-        "callerPhoneNumber": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CallerPhoneNumber",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "endedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EndedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isEscalatedToHuman": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEscalatedToHuman",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sessionId": {
+        "pipelineName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "PipelineName",
           "required": true,
           "typeClasses": []
         },
-        "startedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StartedAt",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -331,355 +985,12 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.create-consultation-session",
-      "status": "ACTIVE"
-    },
-    "dispatch-orchestration-task": {
-      "apiName": "dispatch-orchestration-task",
-      "description": "Queues a voice processing task (speech-to-text, intent detection, or response generation) for execution.",
-      "displayName": "Dispatch Orchestration Task",
-      "operations": [
-        {
-          "objectTypeApiName": "VoiceOrchestrationTask",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "adapterId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AdapterId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "latencyMs": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LatencyMs",
-          "required": true,
-          "typeClasses": []
-        },
-        "retryCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RetryCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "taskId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TaskId",
-          "required": true,
-          "typeClasses": []
-        },
-        "taskType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TaskType",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.dispatch-orchestration-task",
-      "status": "ACTIVE"
-    },
-    "generate-session-summary": {
-      "apiName": "generate-session-summary",
-      "description": "Produces an AI-generated summary of a completed consultation session.",
-      "displayName": "Generate Session Summary",
-      "operations": [
-        {
-          "objectTypeApiName": "SummaryRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "confidenceScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ConfidenceScore",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "detectedConcerns": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DetectedConcerns",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
-          "required": false,
-          "typeClasses": []
-        },
-        "summaryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SummaryId",
-          "required": true,
-          "typeClasses": []
-        },
-        "summaryText": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SummaryText",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.generate-session-summary",
+      "rid": "ri.action.register-orchestration-pipeline",
       "status": "ACTIVE"
     },
     "send-family-notification": {
       "apiName": "send-family-notification",
-      "description": "Dispatches a notification to a family member regarding a consultation outcome.",
+      "description": "Dispatches a notification to a family member regarding a consultation session outcome or escalation.",
       "displayName": "Send Family Notification",
       "operations": [
         {
@@ -688,6 +999,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -697,12 +1017,30 @@
           "required": true,
           "typeClasses": []
         },
+        "deliveryConfirmed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DeliveryConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -768,22 +1106,31 @@
             }
           }
         },
-        "isDelivered": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDelivered",
-          "required": true,
-          "typeClasses": []
-        },
-        "notificationId": {
+        "notificationChannel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NotificationId",
+          "displayName": "NotificationChannel",
           "required": true,
+          "typeClasses": []
+        },
+        "notificationPriority": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NotificationPriority",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "recipientPhoneNumber": {
@@ -795,6 +1142,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "sentAt": {
           "dataType": {
             "type": "timestamp"
@@ -804,12 +1160,12 @@
           "required": true,
           "typeClasses": []
         },
-        "summaryId": {
+        "summaryExcerpt": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SummaryId",
+          "displayName": "SummaryExcerpt",
           "required": false,
           "typeClasses": []
         },
@@ -819,15 +1175,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "urgencyLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UrgencyLevel",
           "required": false,
           "typeClasses": []
         },
@@ -847,117 +1194,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ohanashi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ConsultationSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -977,17 +1316,35 @@
           "apiName": "summaries",
           "cardinality": "MANY",
           "displayName": "summaries",
-          "linkTypeRid": "ri.ConsultationSession.session-produces-summary.SummaryRecord",
+          "linkTypeRid": "ri.ConsultationSession.session-has-summary.SummaryRecord",
           "objectTypeApiName": "SummaryRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "adapter",
+          "apiName": "gatewayAdapter",
           "cardinality": "ONE",
-          "displayName": "adapter",
-          "foreignKeyPropertyApiName": "adapterId",
-          "linkTypeRid": "ri.PhoneGatewayAdapter.adapter-routes-session.ConsultationSession",
+          "displayName": "gatewayAdapter",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PhoneGatewayAdapter.gateway-handles-session.ConsultationSession",
           "objectTypeApiName": "PhoneGatewayAdapter",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ohanashi-voice-consultation-to-repository-anchor.ConsultationSession",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ohanashi-voice-consultation-to-canonical-parent.ConsultationSession",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -995,7 +1352,7 @@
         "aliases": [],
         "apiName": "ConsultationSession",
         "datasources": [],
-        "description": "A single phone call session where an elderly person speaks with the AI consultation system via Amazon Connect.",
+        "description": "A single voice consultation session initiated by an elderly person via phone, tracked from call inception through AI orchestration to resolution.",
         "displayName": "Consultation Session",
         "icon": {
           "color": "#2D72D2",
@@ -1003,38 +1360,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sessionId",
+        "primaryKey": "entityId",
         "properties": {
-          "adapterId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AdapterId",
-            "rid": "ri.ConsultationSession.adapterId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "callDurationSeconds": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "CallDurationSeconds",
-            "rid": "ri.ConsultationSession.callDurationSeconds",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "callerPhoneNumber": {
             "dataType": {
               "type": "string"
             },
             "displayName": "CallerPhoneNumber",
             "rid": "ri.ConsultationSession.callerPhoneNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConsultationSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1077,6 +1422,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ConsultationSession.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1101,24 +1458,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEscalatedToHuman": {
+          "lexConfidenceScore": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsEscalatedToHuman",
-            "rid": "ri.ConsultationSession.isEscalatedToHuman",
+            "displayName": "LexConfidenceScore",
+            "rid": "ri.ConsultationSession.lexConfidenceScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "lexIntentDetected": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.ConsultationSession.sessionId",
+            "displayName": "LexIntentDetected",
+            "rid": "ri.ConsultationSession.lexIntentDetected",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConsultationSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConsultationSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionStatus",
+            "rid": "ri.ConsultationSession.sessionStatus",
             "status": {
               "type": "active"
             },
@@ -1164,14 +1557,14 @@
         },
         "rid": "ri.ConsultationSession",
         "status": "ACTIVE",
-        "titleProperty": "sessionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FamilyNotification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1180,10 +1573,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "summary",
+          "apiName": "sourceSummary",
           "cardinality": "ONE",
-          "displayName": "summary",
-          "foreignKeyPropertyApiName": "summaryId",
+          "displayName": "sourceSummary",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SummaryRecord.summary-triggers-notification.FamilyNotification",
           "objectTypeApiName": "SummaryRecord",
           "status": "ACTIVE"
@@ -1193,7 +1586,7 @@
         "aliases": [],
         "apiName": "FamilyNotification",
         "datasources": [],
-        "description": "A notification record sent to a family member after a consultation session, summarizing the call outcome or flagging concerns.",
+        "description": "A notification record dispatched to family members after a consultation session, informing them of outcomes or escalation events.",
         "displayName": "Family Notification",
         "icon": {
           "color": "#2D72D2",
@@ -1201,8 +1594,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "notificationId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FamilyNotification.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1215,12 +1620,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "deliveryConfirmed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DeliveryConfirmed",
+            "rid": "ri.FamilyNotification.deliveryConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.FamilyNotification.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FamilyNotification.entityId",
             "status": {
               "type": "active"
             },
@@ -1251,24 +1680,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDelivered": {
+          "notificationChannel": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDelivered",
-            "rid": "ri.FamilyNotification.isDelivered",
+            "displayName": "NotificationChannel",
+            "rid": "ri.FamilyNotification.notificationChannel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notificationId": {
+          "notificationPriority": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NotificationId",
-            "rid": "ri.FamilyNotification.notificationId",
+            "displayName": "NotificationPriority",
+            "rid": "ri.FamilyNotification.notificationPriority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FamilyNotification.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1287,6 +1728,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FamilyNotification.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sentAt": {
             "dataType": {
               "type": "timestamp"
@@ -1299,12 +1752,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "summaryId": {
+          "summaryExcerpt": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SummaryId",
-            "rid": "ri.FamilyNotification.summaryId",
+            "displayName": "SummaryExcerpt",
+            "rid": "ri.FamilyNotification.summaryExcerpt",
             "status": {
               "type": "active"
             },
@@ -1317,18 +1770,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.FamilyNotification.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "urgencyLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "UrgencyLevel",
-            "rid": "ri.FamilyNotification.urgencyLevel",
             "status": {
               "type": "active"
             },
@@ -1350,14 +1791,14 @@
         },
         "rid": "ri.FamilyNotification",
         "status": "ACTIVE",
-        "titleProperty": "notificationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "PhoneGatewayAdapter": {
+    "OrchestrationPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1366,19 +1807,220 @@
       },
       "linkTypes": [
         {
-          "apiName": "routedSessions",
+          "apiName": "containedTasks",
           "cardinality": "MANY",
-          "displayName": "routedSessions",
-          "linkTypeRid": "ri.PhoneGatewayAdapter.adapter-routes-session.ConsultationSession",
-          "objectTypeApiName": "ConsultationSession",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "processedTasks",
-          "cardinality": "MANY",
-          "displayName": "processedTasks",
-          "linkTypeRid": "ri.PhoneGatewayAdapter.adapter-processes-task.VoiceOrchestrationTask",
+          "displayName": "containedTasks",
+          "linkTypeRid": "ri.OrchestrationPipeline.pipeline-contains-task.VoiceOrchestrationTask",
           "objectTypeApiName": "VoiceOrchestrationTask",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "OrchestrationPipeline",
+        "datasources": [],
+        "description": "A WASMcloud-based orchestration pipeline definition that chains voice processing actors for a consultation session end-to-end.",
+        "displayName": "Orchestration Pipeline",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "actorChain": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorChain",
+            "rid": "ri.OrchestrationPipeline.actorChain",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OrchestrationPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.OrchestrationPipeline.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.OrchestrationPipeline.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.OrchestrationPipeline.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.OrchestrationPipeline.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.OrchestrationPipeline.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.OrchestrationPipeline.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxConcurrentSessions": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaxConcurrentSessions",
+            "rid": "ri.OrchestrationPipeline.maxConcurrentSessions",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OrchestrationPipeline.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pipelineName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PipelineName",
+            "rid": "ri.OrchestrationPipeline.pipelineName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OrchestrationPipeline.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.OrchestrationPipeline.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.OrchestrationPipeline.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.OrchestrationPipeline",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PhoneGatewayAdapter": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "handledSessions",
+          "cardinality": "MANY",
+          "displayName": "handledSessions",
+          "linkTypeRid": "ri.PhoneGatewayAdapter.gateway-handles-session.ConsultationSession",
+          "objectTypeApiName": "ConsultationSession",
           "status": "ACTIVE"
         }
       ],
@@ -1386,7 +2028,7 @@
         "aliases": [],
         "apiName": "PhoneGatewayAdapter",
         "datasources": [],
-        "description": "An adapter instance bridging Amazon Connect telephony with the internal voice-orchestrator pipeline.",
+        "description": "An adapter entity representing the Amazon Connect phone gateway integration point, including Lex AI Lambda handler configuration and Tokyo region deployment state.",
         "displayName": "Phone Gateway Adapter",
         "icon": {
           "color": "#2D72D2",
@@ -1394,26 +2036,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "adapterId",
+        "primaryKey": "entityId",
         "properties": {
-          "adapterId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdapterId",
-            "rid": "ri.PhoneGatewayAdapter.adapterId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PhoneGatewayAdapter.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "connectContactFlowId": {
+          "connectInstanceId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConnectContactFlowId",
-            "rid": "ri.PhoneGatewayAdapter.connectContactFlowId",
+            "displayName": "ConnectInstanceId",
+            "rid": "ri.PhoneGatewayAdapter.connectInstanceId",
             "status": {
               "type": "active"
             },
@@ -1438,6 +2080,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PhoneGatewayAdapter.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PhoneGatewayAdapter.entityId",
             "status": {
               "type": "active"
             },
@@ -1480,24 +2134,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHealthCheckAt": {
+          "lambdaFunctionArn": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastHealthCheckAt",
-            "rid": "ri.PhoneGatewayAdapter.lastHealthCheckAt",
+            "displayName": "LambdaFunctionArn",
+            "rid": "ri.PhoneGatewayAdapter.lambdaFunctionArn",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "region": {
+          "lastDeployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastDeployedAt",
+            "rid": "ri.PhoneGatewayAdapter.lastDeployedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lexBotId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Region",
-            "rid": "ri.PhoneGatewayAdapter.region",
+            "displayName": "LexBotId",
+            "rid": "ri.PhoneGatewayAdapter.lexBotId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PhoneGatewayAdapter.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionCode",
+            "rid": "ri.PhoneGatewayAdapter.regionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PhoneGatewayAdapter.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1531,14 +2233,14 @@
         },
         "rid": "ri.PhoneGatewayAdapter",
         "status": "ACTIVE",
-        "titleProperty": "adapterId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SummaryRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1550,8 +2252,8 @@
           "apiName": "session",
           "cardinality": "ONE",
           "displayName": "session",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.ConsultationSession.session-produces-summary.SummaryRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ConsultationSession.session-has-summary.SummaryRecord",
           "objectTypeApiName": "ConsultationSession",
           "status": "ACTIVE"
         },
@@ -1568,22 +2270,22 @@
         "aliases": [],
         "apiName": "SummaryRecord",
         "datasources": [],
-        "description": "An AI-generated summary of a consultation session produced by the summary-worker component.",
-        "displayName": "Summary Record",
+        "description": "An AI-generated summary of a consultation session, produced by the generateSessionSummary action and used for family notifications and audit trails.",
+        "displayName": "Session Summary Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "summaryId",
+        "primaryKey": "entityId",
         "properties": {
-          "confidenceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.SummaryRecord.confidenceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SummaryRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1602,18 +2304,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "detectedConcerns": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DetectedConcerns",
-            "rid": "ri.SummaryRecord.detectedConcerns",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1626,12 +2316,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SummaryRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.SummaryRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "followUpDeadline": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FollowUpDeadline",
+            "rid": "ri.SummaryRecord.followUpDeadline",
             "status": {
               "type": "active"
             },
@@ -1662,24 +2376,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.SummaryRecord.sessionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SummaryRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "summaryId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SummaryId",
-            "rid": "ri.SummaryRecord.summaryId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SummaryRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresFollowUp": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresFollowUp",
+            "rid": "ri.SummaryRecord.requiresFollowUp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sentimentScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SentimentScore",
+            "rid": "ri.SummaryRecord.sentimentScore",
             "status": {
               "type": "active"
             },
@@ -1725,14 +2463,14 @@
         },
         "rid": "ri.SummaryRecord",
         "status": "ACTIVE",
-        "titleProperty": "summaryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "VoiceOrchestrationTask": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1744,18 +2482,18 @@
           "apiName": "session",
           "cardinality": "ONE",
           "displayName": "session",
-          "foreignKeyPropertyApiName": "sessionId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ConsultationSession.session-has-orchestration-task.VoiceOrchestrationTask",
           "objectTypeApiName": "ConsultationSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "adapter",
+          "apiName": "pipeline",
           "cardinality": "ONE",
-          "displayName": "adapter",
-          "foreignKeyPropertyApiName": "adapterId",
-          "linkTypeRid": "ri.PhoneGatewayAdapter.adapter-processes-task.VoiceOrchestrationTask",
-          "objectTypeApiName": "PhoneGatewayAdapter",
+          "displayName": "pipeline",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.OrchestrationPipeline.pipeline-contains-task.VoiceOrchestrationTask",
+          "objectTypeApiName": "OrchestrationPipeline",
           "status": "ACTIVE"
         }
       ],
@@ -1763,7 +2501,7 @@
         "aliases": [],
         "apiName": "VoiceOrchestrationTask",
         "datasources": [],
-        "description": "A unit of work dispatched by the voice-orchestrator component to process speech, intent, or response generation during a session.",
+        "description": "A dispatched orchestration task that routes a consultation session through the WASMcloud actor pipeline for AI-driven voice processing.",
         "displayName": "Voice Orchestration Task",
         "icon": {
           "color": "#2D72D2",
@@ -1771,14 +2509,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "taskId",
+        "primaryKey": "entityId",
         "properties": {
-          "adapterId": {
+          "actorNamespace": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdapterId",
-            "rid": "ri.VoiceOrchestrationTask.adapterId",
+            "displayName": "ActorNamespace",
+            "rid": "ri.VoiceOrchestrationTask.actorNamespace",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VoiceOrchestrationTask.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.VoiceOrchestrationTask.completedAt",
             "status": {
               "type": "active"
             },
@@ -1797,12 +2559,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "dispatchedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DispatchedAt",
+            "rid": "ri.VoiceOrchestrationTask.dispatchedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.VoiceOrchestrationTask.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.VoiceOrchestrationTask.entityId",
             "status": {
               "type": "active"
             },
@@ -1833,12 +2619,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "latencyMs": {
+          "isTerminal": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "LatencyMs",
-            "rid": "ri.VoiceOrchestrationTask.latencyMs",
+            "displayName": "IsTerminal",
+            "rid": "ri.VoiceOrchestrationTask.isTerminal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VoiceOrchestrationTask.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VoiceOrchestrationTask.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1851,42 +2661,6 @@
             },
             "displayName": "RetryCount",
             "rid": "ri.VoiceOrchestrationTask.retryCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionId",
-            "rid": "ri.VoiceOrchestrationTask.sessionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.VoiceOrchestrationTask.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "taskId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TaskId",
-            "rid": "ri.VoiceOrchestrationTask.taskId",
             "status": {
               "type": "active"
             },
@@ -1932,57 +2706,179 @@
         },
         "rid": "ri.VoiceOrchestrationTask",
         "status": "ACTIVE",
-        "titleProperty": "taskId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ohanashiVoiceConsultationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "ohanashiVoiceConsultationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ohanashi-voice-consultation-to-repository-anchor.ConsultationSession",
+          "objectTypeApiName": "ConsultationSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "ohanashiVoiceConsultationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "ohanashiVoiceConsultationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ohanashi-voice-consultation-to-canonical-parent.ConsultationSession",
+          "objectTypeApiName": "ConsultationSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOhanashi",
-    "description": "Ontology for phone-only AI consultation services designed for elderly people, covering call sessions, voice orchestration, and family notification workflows.",
+    "description": "Ontology for phone-only AI consultation services for elderly people, covering consultation sessions, voice orchestration, family notifications, phone gateway adapters, and session summaries within the",
     "displayName": "Ohanashi Voice Consultation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ohanashi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

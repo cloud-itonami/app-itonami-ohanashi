@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-ohanashi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.ohanashivoiceconsultation.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-ohanashi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7637)
+    (:md/sha256 "18d66801db494fde97355544c6886f64a433fd41ed13e3bb67f0bb14df07d8e9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/260225-amazon-connect-tokyo.md")
+    (:md/role :doc)
+    (:md/bytes 795)
+    (:md/sha256 "c7e4b481bf4e5441636d1ef03d00ed0bbbb7dc03d23529fdef223275711b07c2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/260225-connect-lex-ai-deploy.md")
+    (:md/role :doc)
+    (:md/bytes 1057)
+    (:md/sha256 "e5cafacccfac1258981c4c205368bcd8f008a8539dfa317834bba59c433e0f4c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/260225-implementation-backlog.md")
+    (:md/role :doc)
+    (:md/bytes 3453)
+    (:md/sha256 "d36829482fdd3440b79b6a8c0e9b09f5e6b73fedc1c3a7c09f4ba26befb8e2c2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/260225-mvp-api-wasmcloud-architecture.md")
+    (:md/role :spec)
+    (:md/bytes 2452)
+    (:md/sha256 "b7e0e1dae005356ec39bed7f755903f33dd57629abd08bd9c3a4bce4fb52fdf3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/260225-project-plan.md")
+    (:md/role :doc)
+    (:md/bytes 2675)
+    (:md/sha256 "1bc717a1939df97e66919256908146d4052588e965cda75ed32980cff4dcacc0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 7798)
+    (:md/sha256 "bb59d651219b8e345b54485ed5afc91dcf3c63ff617e12ee9c9e023b0de0e6ef"))
+
+)

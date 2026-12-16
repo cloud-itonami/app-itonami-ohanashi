@@ -3,6 +3,7 @@ export {
   createConsultationSession,
   dispatchOrchestrationTask,
   generateSessionSummary,
+  registerOrchestrationPipeline,
   sendFamilyNotification,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
@@ -13,6 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ConsultationSession,
   FamilyNotification,
+  RepositoryAnchor,
+  SekaiShushuDomain,
+  OrchestrationPipeline,
   PhoneGatewayAdapter,
   SummaryRecord,
   VoiceOrchestrationTask,

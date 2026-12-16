@@ -11,14 +11,32 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchOrchestrationTask {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adapterId: {
-      displayName: 'AdapterId';
+    actorNamespace: {
+      displayName: 'ActorNamespace';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    dispatchedAt: {
+      displayName: 'DispatchedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -28,6 +46,12 @@ export namespace dispatchOrchestrationTask {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,35 +65,29 @@ export namespace dispatchOrchestrationTask {
       nullable: false;
       type: 'string';
     };
-    latencyMs: {
-      displayName: 'LatencyMs';
+    isTerminal: {
+      displayName: 'IsTerminal';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     retryCount: {
       displayName: 'RetryCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
-    };
-    sessionId: {
-      displayName: 'SessionId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    taskId: {
-      displayName: 'TaskId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     taskType: {
       displayName: 'TaskType';
@@ -92,28 +110,34 @@ export namespace dispatchOrchestrationTask {
   };
 
   /**
-   * Queues a voice processing task (speech-to-text, intent detection, or response generation) for execution.
+   * Dispatches a voice orchestration task to the WASMcloud actor pipeline for AI-driven processing of a consultation session.
    */
   export interface Params {
-    readonly adapterId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly actorNamespace?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly latencyMs: ActionParam.PrimitiveType<'integer'>;
+    readonly isTerminal?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
-
-    readonly taskId: ActionParam.PrimitiveType<'string'>;
 
     readonly taskType: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace dispatchOrchestrationTask {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Queues a voice processing task (speech-to-text, intent detection, or response generation) for execution.
+     * Dispatches a voice orchestration task to the WASMcloud actor pipeline for AI-driven processing of a consultation session.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchOrchestrationTask.Params,
@@ -140,22 +164,25 @@ export namespace dispatchOrchestrationTask {
 }
 
 /**
- * Queues a voice processing task (speech-to-text, intent detection, or response generation) for execution.
+ * Dispatches a voice orchestration task to the WASMcloud actor pipeline for AI-driven processing of a consultation session.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [adapterId]
+ * @param {ActionParam.PrimitiveType<"string">} [actorNamespace]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} latencyMs
+ * @param {ActionParam.PrimitiveType<"boolean">} [isTerminal]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} taskId
  * @param {ActionParam.PrimitiveType<"string">} taskType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace dispatchOrchestrationTask {
 export interface dispatchOrchestrationTask extends ActionDefinition<dispatchOrchestrationTask.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchOrchestrationTask';
-    description: 'Queues a voice processing task (speech-to-text, intent detection, or response generation) for execution.';
+    description: 'Dispatches a voice orchestration task to the WASMcloud actor pipeline for AI-driven processing of a consultation session.';
     displayName: 'Dispatch Orchestration Task';
     modifiedEntities: {
       VoiceOrchestrationTask: {
