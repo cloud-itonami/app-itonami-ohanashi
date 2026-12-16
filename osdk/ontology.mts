@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ohanashi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objConsultationSession = defineObject({
   apiName: "ConsultationSession",
   displayName: "Consultation Session",
   pluralDisplayName: "Consultation Sessions",
-  description: "A single phone call session where an elderly person speaks with the AI consultation system via Amazon Connect.",
-  primaryKeyPropertyApiName: "sessionId",
-  titlePropertyApiName: "sessionId",
+  description: "A single voice consultation session initiated by an elderly person via phone, tracked from call inception through AI orchestration to resolution.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sessionId: str(),
+    entityId: str(),
     callerPhoneNumber: str(),
+    sessionStatus: str(),
     startedAt: ts(),
     endedAt: ts(),
-    callDurationSeconds: int(),
-    isEscalatedToHuman: bool(),
-    adapterId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lexIntentDetected: str(),
+    lexConfidenceScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +156,25 @@ export const objVoiceOrchestrationTask = defineObject({
   apiName: "VoiceOrchestrationTask",
   displayName: "Voice Orchestration Task",
   pluralDisplayName: "Voice Orchestration Tasks",
-  description: "A unit of work dispatched by the voice-orchestrator component to process speech, intent, or response generation during a session.",
-  primaryKeyPropertyApiName: "taskId",
-  titlePropertyApiName: "taskId",
+  description: "A dispatched orchestration task that routes a consultation session through the WASMcloud actor pipeline for AI-driven voice processing.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    taskId: str(),
+    entityId: str(),
     taskType: str(),
-    status: str(),
-    latencyMs: int(),
+    dispatchedAt: ts(),
+    completedAt: ts(),
+    actorNamespace: str(),
     retryCount: int(),
-    sessionId: str(),
-    adapterId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isTerminal: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,21 +184,25 @@ export const objFamilyNotification = defineObject({
   apiName: "FamilyNotification",
   displayName: "Family Notification",
   pluralDisplayName: "Family Notifications",
-  description: "A notification record sent to a family member after a consultation session, summarizing the call outcome or flagging concerns.",
-  primaryKeyPropertyApiName: "notificationId",
-  titlePropertyApiName: "notificationId",
+  description: "A notification record dispatched to family members after a consultation session, informing them of outcomes or escalation events.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    notificationId: str(),
+    entityId: str(),
     recipientPhoneNumber: str(),
+    notificationChannel: str(),
     sentAt: ts(),
-    isDelivered: bool(),
-    urgencyLevel: str(),
-    summaryId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    deliveryConfirmed: bool(),
+    notificationPriority: str(),
+    summaryExcerpt: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,20 +212,25 @@ export const objPhoneGatewayAdapter = defineObject({
   apiName: "PhoneGatewayAdapter",
   displayName: "Phone Gateway Adapter",
   pluralDisplayName: "Phone Gateway Adapters",
-  description: "An adapter instance bridging Amazon Connect telephony with the internal voice-orchestrator pipeline.",
-  primaryKeyPropertyApiName: "adapterId",
-  titlePropertyApiName: "adapterId",
+  description: "An adapter entity representing the Amazon Connect phone gateway integration point, including Lex AI Lambda handler configuration and Tokyo region deployment state.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    adapterId: str(),
-    connectContactFlowId: str(),
-    region: str(),
+    entityId: str(),
+    connectInstanceId: str(),
+    regionCode: str(),
+    lambdaFunctionArn: str(),
     isActive: bool(),
-    lastHealthCheckAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastDeployedAt: ts(),
+    lexBotId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,23 +238,52 @@ export const objPhoneGatewayAdapter = defineObject({
 
 export const objSummaryRecord = defineObject({
   apiName: "SummaryRecord",
-  displayName: "Summary Record",
-  pluralDisplayName: "Summary Records",
-  description: "An AI-generated summary of a consultation session produced by the summary-worker component.",
-  primaryKeyPropertyApiName: "summaryId",
-  titlePropertyApiName: "summaryId",
+  displayName: "Session Summary Record",
+  pluralDisplayName: "Session Summary Records",
+  description: "An AI-generated summary of a consultation session, produced by the generateSessionSummary action and used for family notifications and audit trails.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    summaryId: str(),
+    entityId: str(),
     generatedAt: ts(),
     summaryText: str(),
-    detectedConcerns: str(),
-    confidenceScore: dbl(),
-    sessionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sentimentScore: dbl(),
+    requiresFollowUp: bool(),
+    followUpDeadline: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objOrchestrationPipeline = defineObject({
+  apiName: "OrchestrationPipeline",
+  displayName: "Orchestration Pipeline",
+  pluralDisplayName: "Orchestration Pipelines",
+  description: "A WASMcloud-based orchestration pipeline definition that chains voice processing actors for a consultation session end-to-end.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    pipelineName: str(),
+    actorChain: str(),
+    isActive: bool(),
+    maxConcurrentSessions: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -221,11 +309,11 @@ export const linkSessionHasOrchestrationTask = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionProducesSummary = defineLink({
-  apiName: "sessionProducesSummary",
+export const linkSessionHasSummary = defineLink({
+  apiName: "sessionHasSummary",
   one: {
     object: objConsultationSession,
     metadata: {
@@ -244,7 +332,7 @@ export const linkSessionProducesSummary = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkSummaryTriggersNotification = defineLink({
@@ -261,72 +349,118 @@ export const linkSummaryTriggersNotification = defineLink({
   toMany: {
     object: objFamilyNotification,
     metadata: {
-      apiName: "summary",
-      displayName: "summary",
-      pluralDisplayName: "summary",
+      apiName: "sourceSummary",
+      displayName: "sourceSummary",
+      pluralDisplayName: "sourceSummary",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "summaryId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkAdapterRoutesSession = defineLink({
-  apiName: "adapterRoutesSession",
+export const linkGatewayHandlesSession = defineLink({
+  apiName: "gatewayHandlesSession",
   one: {
     object: objPhoneGatewayAdapter,
     metadata: {
-      apiName: "routedSessions",
-      displayName: "routedSessions",
-      pluralDisplayName: "routedSessions",
+      apiName: "handledSessions",
+      displayName: "handledSessions",
+      pluralDisplayName: "handledSessions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objConsultationSession,
     metadata: {
-      apiName: "adapter",
-      displayName: "adapter",
-      pluralDisplayName: "adapter",
+      apiName: "gatewayAdapter",
+      displayName: "gatewayAdapter",
+      pluralDisplayName: "gatewayAdapter",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "adapterId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkAdapterProcessesTask = defineLink({
-  apiName: "adapterProcessesTask",
+export const linkPipelineContainsTask = defineLink({
+  apiName: "pipelineContainsTask",
   one: {
-    object: objPhoneGatewayAdapter,
+    object: objOrchestrationPipeline,
     metadata: {
-      apiName: "processedTasks",
-      displayName: "processedTasks",
-      pluralDisplayName: "processedTasks",
+      apiName: "containedTasks",
+      displayName: "containedTasks",
+      pluralDisplayName: "containedTasks",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objVoiceOrchestrationTask,
     metadata: {
-      apiName: "adapter",
-      displayName: "adapter",
-      pluralDisplayName: "adapter",
+      apiName: "pipeline",
+      displayName: "pipeline",
+      pluralDisplayName: "pipeline",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "adapterId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "ohanashiVoiceConsultationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "ohanashiVoiceConsultationGovernedRecords",
+      displayName: "ohanashiVoiceConsultationGovernedRecords",
+      pluralDisplayName: "ohanashiVoiceConsultationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objConsultationSession,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "ohanashiVoiceConsultationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "ohanashiVoiceConsultationDomainItems",
+      displayName: "ohanashiVoiceConsultationDomainItems",
+      pluralDisplayName: "ohanashiVoiceConsultationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objConsultationSession,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionCreateConsultationSession = defineCreateObjectAction({
   objectType: objConsultationSession,
   apiName: "create-consultation-session",
   displayName: "Create Consultation Session",
-  description: "Opens a new consultation session when an elderly caller dials the service number.",
+  description: "Creates a new consultation session record when an elderly person initiates a phone call through the Amazon Connect gateway.",
   status: "active",
   parameterConfiguration: {
-    sessionId: reqStr(),
+    entityId: reqStr(),
     callerPhoneNumber: reqStr(),
+    sessionStatus: reqStr(),
     startedAt: reqTs(),
-    endedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -339,13 +473,13 @@ export const actionDispatchOrchestrationTask = defineCreateObjectAction({
   objectType: objVoiceOrchestrationTask,
   apiName: "dispatch-orchestration-task",
   displayName: "Dispatch Orchestration Task",
-  description: "Queues a voice processing task (speech-to-text, intent detection, or response generation) for execution.",
+  description: "Dispatches a voice orchestration task to the WASMcloud actor pipeline for AI-driven processing of a consultation session.",
   status: "active",
   parameterConfiguration: {
-    taskId: reqStr(),
+    entityId: reqStr(),
     taskType: reqStr(),
-    status: reqStr(),
-    latencyMs: reqInt(),
+    dispatchedAt: reqTs(),
+    completedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -358,13 +492,13 @@ export const actionGenerateSessionSummary = defineCreateObjectAction({
   objectType: objSummaryRecord,
   apiName: "generate-session-summary",
   displayName: "Generate Session Summary",
-  description: "Produces an AI-generated summary of a completed consultation session.",
+  description: "Generates an AI summary of a completed consultation session, including sentiment analysis and follow-up determination.",
   status: "active",
   parameterConfiguration: {
-    summaryId: reqStr(),
+    entityId: reqStr(),
     generatedAt: reqTs(),
     summaryText: reqStr(),
-    detectedConcerns: reqStr(),
+    sentimentScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,13 +511,13 @@ export const actionSendFamilyNotification = defineCreateObjectAction({
   objectType: objFamilyNotification,
   apiName: "send-family-notification",
   displayName: "Send Family Notification",
-  description: "Dispatches a notification to a family member regarding a consultation outcome.",
+  description: "Dispatches a notification to a family member regarding a consultation session outcome or escalation.",
   status: "active",
   parameterConfiguration: {
-    notificationId: reqStr(),
+    entityId: reqStr(),
     recipientPhoneNumber: reqStr(),
+    notificationChannel: reqStr(),
     sentAt: reqTs(),
-    isDelivered: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,12 +530,31 @@ export const actionActivatePhoneGatewayAdapter = defineCreateObjectAction({
   objectType: objPhoneGatewayAdapter,
   apiName: "activate-phone-gateway-adapter",
   displayName: "Activate Phone Gateway Adapter",
-  description: "Enables or re-enables a phone gateway adapter instance to begin routing calls.",
+  description: "Activates a phone gateway adapter for a specific Amazon Connect instance and region, verifying Lambda deployment status.",
   status: "active",
   parameterConfiguration: {
-    adapterId: reqStr(),
-    connectContactFlowId: reqStr(),
-    region: reqStr(),
+    entityId: reqStr(),
+    connectInstanceId: reqStr(),
+    regionCode: reqStr(),
+    lambdaFunctionArn: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterOrchestrationPipeline = defineCreateObjectAction({
+  objectType: objOrchestrationPipeline,
+  apiName: "register-orchestration-pipeline",
+  displayName: "Register Orchestration Pipeline",
+  description: "Registers a new WASMcloud orchestration pipeline definition with actor chain configuration and concurrency limits.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    pipelineName: reqStr(),
+    actorChain: reqStr(),
     isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

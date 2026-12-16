@@ -17,24 +17,34 @@ import type {
 
 export namespace FamilyNotification {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deliveryConfirmed'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDelivered'
-    | 'notificationId'
+    | 'notificationChannel'
+    | 'notificationPriority'
+    | 'ontologyVerificationState'
     | 'recipientPhoneNumber'
+    | 'repositoryAnchorId'
     | 'sentAt'
-    | 'summaryId'
+    | 'summaryExcerpt'
     | 'updatedAt'
-    | 'urgencyLevel'
     | 'validationDigest';
 
   export interface Links {
-    readonly summary: $SingleLinkAccessor<SummaryRecord>;
+    readonly sourceSummary: $SingleLinkAccessor<SummaryRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +54,21 @@ export namespace FamilyNotification {
     /**
      *   property status: active
      *
+     *   display name: 'DeliveryConfirmed'
+     */
+    readonly deliveryConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,15 +84,21 @@ export namespace FamilyNotification {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'NotificationChannel'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly notificationChannel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NotificationId'
+     *   display name: 'NotificationPriority'
      */
-    readonly notificationId: $PropType['string'];
+    readonly notificationPriority: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,27 +108,27 @@ export namespace FamilyNotification {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SentAt'
      */
     readonly sentAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SummaryId'
+     *   display name: 'SummaryExcerpt'
      */
-    readonly summaryId: $PropType['string'] | undefined;
+    readonly summaryExcerpt: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UrgencyLevel'
-     */
-    readonly urgencyLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +156,16 @@ export interface FamilyNotification extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FamilyNotification';
-  primaryKeyApiName: 'notificationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FamilyNotification.ObjectSet;
     props: FamilyNotification.Props;
     linksType: FamilyNotification.Links;
     strictProps: FamilyNotification.StrictProps;
-    requiredProps: 'notificationId';
+    requiredProps: 'entityId';
     apiName: 'FamilyNotification';
-    description: 'A notification record sent to a family member after a consultation session, summarizing the call outcome or flagging concerns.';
+    description: 'A notification record dispatched to family members after a consultation session, informing them of outcomes or escalation events.';
     displayName: 'Family Notification';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface FamilyNotification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      summary: $ObjectMetadata.Link<SummaryRecord, false>;
+      sourceSummary: $ObjectMetadata.Link<SummaryRecord, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'notificationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +201,21 @@ export interface FamilyNotification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DeliveryConfirmed'
+       */
+      deliveryConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +231,21 @@ export interface FamilyNotification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'NotificationChannel'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      notificationChannel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NotificationId'
+       *   display name: 'NotificationPriority'
        */
-      notificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      notificationPriority: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +255,21 @@ export interface FamilyNotification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SentAt'
        */
       sentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SummaryId'
+       *   display name: 'SummaryExcerpt'
        */
-      summaryId: $PropertyDef<'string', 'nullable', 'single'>;
+      summaryExcerpt: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,19 +279,13 @@ export interface FamilyNotification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UrgencyLevel'
-       */
-      urgencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.FamilyNotification';
     status: 'ACTIVE';
-    titleProperty: 'notificationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const FamilyNotification = {
   type: 'object',
   apiName: 'FamilyNotification',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'notificationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FamilyNotification',

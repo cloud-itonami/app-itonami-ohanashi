@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateSessionSummary {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,23 +23,29 @@ export namespace generateSessionSummary {
       nullable: false;
       type: 'timestamp';
     };
-    detectedConcerns: {
-      displayName: 'DetectedConcerns';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    followUpDeadline: {
+      displayName: 'FollowUpDeadline';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     generatedAt: {
       displayName: 'GeneratedAt';
@@ -53,17 +59,29 @@ export namespace generateSessionSummary {
       nullable: false;
       type: 'string';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    summaryId: {
-      displayName: 'SummaryId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requiresFollowUp: {
+      displayName: 'RequiresFollowUp';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    sentimentScore: {
+      displayName: 'SentimentScore';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     summaryText: {
       displayName: 'SummaryText';
@@ -86,26 +104,32 @@ export namespace generateSessionSummary {
   };
 
   /**
-   * Produces an AI-generated summary of a completed consultation session.
+   * Generates an AI summary of a completed consultation session, including sentiment analysis and follow-up determination.
    */
   export interface Params {
-    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly detectedConcerns: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly followUpDeadline?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly summaryId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requiresFollowUp?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly sentimentScore: ActionParam.PrimitiveType<'double'>;
 
     readonly summaryText: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace generateSessionSummary {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Produces an AI-generated summary of a completed consultation session.
+     * Generates an AI summary of a completed consultation session, including sentiment analysis and follow-up determination.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateSessionSummary.Params,
@@ -132,21 +156,24 @@ export namespace generateSessionSummary {
 }
 
 /**
- * Produces an AI-generated summary of a completed consultation session.
+ * Generates an AI summary of a completed consultation session, including sentiment analysis and follow-up determination.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} detectedConcerns
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [followUpDeadline]
  * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
- * @param {ActionParam.PrimitiveType<"string">} summaryId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [requiresFollowUp]
+ * @param {ActionParam.PrimitiveType<"double">} sentimentScore
  * @param {ActionParam.PrimitiveType<"string">} summaryText
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace generateSessionSummary {
 export interface generateSessionSummary extends ActionDefinition<generateSessionSummary.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateSessionSummary';
-    description: 'Produces an AI-generated summary of a completed consultation session.';
+    description: 'Generates an AI summary of a completed consultation session, including sentiment analysis and follow-up determination.';
     displayName: 'Generate Session Summary';
     modifiedEntities: {
       SummaryRecord: {

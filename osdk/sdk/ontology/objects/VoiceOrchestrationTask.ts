@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ConsultationSession } from './ConsultationSession.js';
-import type { PhoneGatewayAdapter } from './PhoneGatewayAdapter.js';
+import type { OrchestrationPipeline } from './OrchestrationPipeline.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +18,25 @@ import type {
 
 export namespace VoiceOrchestrationTask {
   export type PropertyKeys =
-    | 'adapterId'
+    | 'actorNamespace'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
+    | 'dispatchedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'latencyMs'
+    | 'isTerminal'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'retryCount'
-    | 'sessionId'
-    | 'status'
-    | 'taskId'
     | 'taskType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly adapter: $SingleLinkAccessor<PhoneGatewayAdapter>;
+    readonly pipeline: $SingleLinkAccessor<OrchestrationPipeline>;
     readonly session: $SingleLinkAccessor<ConsultationSession>;
   }
 
@@ -41,9 +44,21 @@ export namespace VoiceOrchestrationTask {
     /**
      *   property status: active
      *
-     *   display name: 'AdapterId'
+     *   display name: 'ActorNamespace'
      */
-    readonly adapterId: $PropType['string'] | undefined;
+    readonly actorNamespace: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +68,21 @@ export namespace VoiceOrchestrationTask {
     /**
      *   property status: active
      *
+     *   display name: 'DispatchedAt'
+     */
+    readonly dispatchedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,33 +98,27 @@ export namespace VoiceOrchestrationTask {
     /**
      *   property status: active
      *
-     *   display name: 'LatencyMs'
+     *   display name: 'IsTerminal'
      */
-    readonly latencyMs: $PropType['integer'] | undefined;
+    readonly isTerminal: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RetryCount'
      */
     readonly retryCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionId'
-     */
-    readonly sessionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TaskId'
-     */
-    readonly taskId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -137,16 +158,16 @@ export interface VoiceOrchestrationTask extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VoiceOrchestrationTask';
-  primaryKeyApiName: 'taskId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VoiceOrchestrationTask.ObjectSet;
     props: VoiceOrchestrationTask.Props;
     linksType: VoiceOrchestrationTask.Links;
     strictProps: VoiceOrchestrationTask.StrictProps;
-    requiredProps: 'taskId';
+    requiredProps: 'entityId';
     apiName: 'VoiceOrchestrationTask';
-    description: 'A unit of work dispatched by the voice-orchestrator component to process speech, intent, or response generation during a session.';
+    description: 'A dispatched orchestration task that routes a consultation session through the WASMcloud actor pipeline for AI-driven voice processing.';
     displayName: 'Voice Orchestration Task';
     icon: {
       type: 'blueprint';
@@ -155,25 +176,37 @@ export interface VoiceOrchestrationTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      adapter: $ObjectMetadata.Link<PhoneGatewayAdapter, false>;
+      pipeline: $ObjectMetadata.Link<OrchestrationPipeline, false>;
       session: $ObjectMetadata.Link<ConsultationSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taskId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdapterId'
+       *   display name: 'ActorNamespace'
        */
-      adapterId: $PropertyDef<'string', 'nullable', 'single'>;
+      actorNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +216,21 @@ export interface VoiceOrchestrationTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DispatchedAt'
+       */
+      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,33 +246,27 @@ export interface VoiceOrchestrationTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LatencyMs'
+       *   display name: 'IsTerminal'
        */
-      latencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      isTerminal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RetryCount'
        */
       retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionId'
-       */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TaskId'
-       */
-      taskId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +288,7 @@ export interface VoiceOrchestrationTask extends $ObjectTypeDefinition {
     };
     rid: 'ri.VoiceOrchestrationTask';
     status: 'ACTIVE';
-    titleProperty: 'taskId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +298,7 @@ export const VoiceOrchestrationTask = {
   type: 'object',
   apiName: 'VoiceOrchestrationTask',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taskId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VoiceOrchestrationTask',

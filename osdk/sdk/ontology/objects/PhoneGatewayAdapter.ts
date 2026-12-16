@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ConsultationSession } from './ConsultationSession.js';
-import type { VoiceOrchestrationTask } from './VoiceOrchestrationTask.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +17,40 @@ import type {
 
 export namespace PhoneGatewayAdapter {
   export type PropertyKeys =
-    | 'adapterId'
-    | 'connectContactFlowId'
+    | 'canonicalTargetId'
+    | 'connectInstanceId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastHealthCheckAt'
-    | 'region'
+    | 'lambdaFunctionArn'
+    | 'lastDeployedAt'
+    | 'lexBotId'
+    | 'ontologyVerificationState'
+    | 'regionCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processedTasks: VoiceOrchestrationTask.ObjectSet;
-    readonly routedSessions: ConsultationSession.ObjectSet;
+    readonly handledSessions: ConsultationSession.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdapterId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adapterId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConnectContactFlowId'
+     *   display name: 'ConnectInstanceId'
      */
-    readonly connectContactFlowId: $PropType['string'] | undefined;
+    readonly connectInstanceId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,6 +63,12 @@ export namespace PhoneGatewayAdapter {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,15 +90,39 @@ export namespace PhoneGatewayAdapter {
     /**
      *   property status: active
      *
-     *   display name: 'LastHealthCheckAt'
+     *   display name: 'LambdaFunctionArn'
      */
-    readonly lastHealthCheckAt: $PropType['timestamp'] | undefined;
+    readonly lambdaFunctionArn: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Region'
+     *   display name: 'LastDeployedAt'
      */
-    readonly region: $PropType['string'] | undefined;
+    readonly lastDeployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LexBotId'
+     */
+    readonly lexBotId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionCode'
+     */
+    readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,16 +156,16 @@ export interface PhoneGatewayAdapter extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PhoneGatewayAdapter';
-  primaryKeyApiName: 'adapterId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PhoneGatewayAdapter.ObjectSet;
     props: PhoneGatewayAdapter.Props;
     linksType: PhoneGatewayAdapter.Links;
     strictProps: PhoneGatewayAdapter.StrictProps;
-    requiredProps: 'adapterId';
+    requiredProps: 'entityId';
     apiName: 'PhoneGatewayAdapter';
-    description: 'An adapter instance bridging Amazon Connect telephony with the internal voice-orchestrator pipeline.';
+    description: 'An adapter entity representing the Amazon Connect phone gateway integration point, including Lex AI Lambda handler configuration and Tokyo region deployment state.';
     displayName: 'Phone Gateway Adapter';
     icon: {
       type: 'blueprint';
@@ -141,31 +174,30 @@ export interface PhoneGatewayAdapter extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processedTasks: $ObjectMetadata.Link<VoiceOrchestrationTask, true>;
-      routedSessions: $ObjectMetadata.Link<ConsultationSession, true>;
+      handledSessions: $ObjectMetadata.Link<ConsultationSession, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'adapterId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdapterId'
+       *   display name: 'CanonicalTargetId'
        */
-      adapterId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConnectContactFlowId'
+       *   display name: 'ConnectInstanceId'
        */
-      connectContactFlowId: $PropertyDef<'string', 'nullable', 'single'>;
+      connectInstanceId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +210,12 @@ export interface PhoneGatewayAdapter extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +237,39 @@ export interface PhoneGatewayAdapter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastHealthCheckAt'
+       *   display name: 'LambdaFunctionArn'
        */
-      lastHealthCheckAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lambdaFunctionArn: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Region'
+       *   display name: 'LastDeployedAt'
        */
-      region: $PropertyDef<'string', 'nullable', 'single'>;
+      lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LexBotId'
+       */
+      lexBotId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionCode'
+       */
+      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +285,7 @@ export interface PhoneGatewayAdapter extends $ObjectTypeDefinition {
     };
     rid: 'ri.PhoneGatewayAdapter';
     status: 'ACTIVE';
-    titleProperty: 'adapterId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +295,7 @@ export const PhoneGatewayAdapter = {
   type: 'object',
   apiName: 'PhoneGatewayAdapter',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'adapterId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PhoneGatewayAdapter',

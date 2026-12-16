@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activatePhoneGatewayAdapter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adapterId: {
-      displayName: 'AdapterId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    connectContactFlowId: {
-      displayName: 'ConnectContactFlowId';
+    connectInstanceId: {
+      displayName: 'ConnectInstanceId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,6 +35,12 @@ export namespace activatePhoneGatewayAdapter {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -50,19 +56,43 @@ export namespace activatePhoneGatewayAdapter {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    lastHealthCheckAt: {
-      displayName: 'LastHealthCheckAt';
+    lambdaFunctionArn: {
+      displayName: 'LambdaFunctionArn';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    lastDeployedAt: {
+      displayName: 'LastDeployedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    region: {
-      displayName: 'Region';
+    lexBotId: {
+      displayName: 'LexBotId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    regionCode: {
+      displayName: 'RegionCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +110,36 @@ export namespace activatePhoneGatewayAdapter {
   };
 
   /**
-   * Enables or re-enables a phone gateway adapter instance to begin routing calls.
+   * Activates a phone gateway adapter for a specific Amazon Connect instance and region, verifying Lambda deployment status.
    */
   export interface Params {
-    readonly adapterId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly connectContactFlowId: ActionParam.PrimitiveType<'string'>;
+    readonly connectInstanceId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastHealthCheckAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lambdaFunctionArn: ActionParam.PrimitiveType<'string'>;
 
-    readonly region: ActionParam.PrimitiveType<'string'>;
+    readonly lastDeployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly lexBotId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly regionCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace activatePhoneGatewayAdapter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enables or re-enables a phone gateway adapter instance to begin routing calls.
+     * Activates a phone gateway adapter for a specific Amazon Connect instance and region, verifying Lambda deployment status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activatePhoneGatewayAdapter.Params,
@@ -124,28 +164,33 @@ export namespace activatePhoneGatewayAdapter {
 }
 
 /**
- * Enables or re-enables a phone gateway adapter instance to begin routing calls.
+ * Activates a phone gateway adapter for a specific Amazon Connect instance and region, verifying Lambda deployment status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} adapterId
- * @param {ActionParam.PrimitiveType<"string">} connectContactFlowId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} connectInstanceId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHealthCheckAt]
- * @param {ActionParam.PrimitiveType<"string">} region
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} lambdaFunctionArn
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastDeployedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [lexBotId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} regionCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activatePhoneGatewayAdapter extends ActionDefinition<activatePhoneGatewayAdapter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activatePhoneGatewayAdapter';
-    description: 'Enables or re-enables a phone gateway adapter instance to begin routing calls.';
+    description: 'Activates a phone gateway adapter for a specific Amazon Connect instance and region, verifying Lambda deployment status.';
     displayName: 'Activate Phone Gateway Adapter';
     modifiedEntities: {
       PhoneGatewayAdapter: {

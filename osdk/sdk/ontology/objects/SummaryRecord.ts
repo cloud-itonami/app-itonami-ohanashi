@@ -18,15 +18,18 @@ import type {
 
 export namespace SummaryRecord {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'detectedConcerns'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'followUpDeadline'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'sessionId'
-    | 'summaryId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requiresFollowUp'
+    | 'sentimentScore'
     | 'summaryText'
     | 'updatedAt'
     | 'validationDigest';
@@ -40,9 +43,9 @@ export namespace SummaryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,21 +55,27 @@ export namespace SummaryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DetectedConcerns'
-     */
-    readonly detectedConcerns: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FollowUpDeadline'
+     */
+    readonly followUpDeadline: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +91,27 @@ export namespace SummaryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SummaryId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly summaryId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiresFollowUp'
+     */
+    readonly requiresFollowUp: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SentimentScore'
+     */
+    readonly sentimentScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,17 +151,17 @@ export interface SummaryRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SummaryRecord';
-  primaryKeyApiName: 'summaryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SummaryRecord.ObjectSet;
     props: SummaryRecord.Props;
     linksType: SummaryRecord.Links;
     strictProps: SummaryRecord.StrictProps;
-    requiredProps: 'summaryId';
+    requiredProps: 'entityId';
     apiName: 'SummaryRecord';
-    description: 'An AI-generated summary of a consultation session produced by the summary-worker component.';
-    displayName: 'Summary Record';
+    description: 'An AI-generated summary of a consultation session, produced by the generateSessionSummary action and used for family notifications and audit trails.';
+    displayName: 'Session Summary Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +169,25 @@ export interface SummaryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       notifications: $ObjectMetadata.Link<FamilyNotification, true>;
       session: $ObjectMetadata.Link<ConsultationSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'summaryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,21 +197,27 @@ export interface SummaryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectedConcerns'
-       */
-      detectedConcerns: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FollowUpDeadline'
+       */
+      followUpDeadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +233,27 @@ export interface SummaryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SummaryId'
+       *   display name: 'RepositoryAnchorId'
        */
-      summaryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiresFollowUp'
+       */
+      requiresFollowUp: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SentimentScore'
+       */
+      sentimentScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +275,7 @@ export interface SummaryRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.SummaryRecord';
     status: 'ACTIVE';
-    titleProperty: 'summaryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const SummaryRecord = {
   type: 'object',
   apiName: 'SummaryRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'summaryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SummaryRecord',
